@@ -1,0 +1,40 @@
+package com.blackjack.hand;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.blackjack.card.Card;
+
+public class Hand {
+  private List<Card> cards;
+  private int score;
+
+  public Hand() {
+    this.cards = new ArrayList<>();
+    this.score = 0;
+  }
+
+  public void addCard(Card card) {
+    cards.add(card);
+
+    if (card.getValue() == 1) {
+      score += (score + 11 <= 21) ? 11 : 1;
+    } else {
+      score += card.getValue();
+    }
+  }
+
+  public List<Card> getCards() {
+    return cards;
+  }
+
+  public int getScore() {
+    return score;
+  }
+
+  public void print() {
+    for (Card card : cards) {
+      System.out.println(card.getSuit() + " " + card.getValue());
+    }
+  }
+}
